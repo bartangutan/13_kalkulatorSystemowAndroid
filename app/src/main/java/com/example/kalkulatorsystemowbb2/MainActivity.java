@@ -19,9 +19,8 @@ import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
     Button button0, button1,button2,button3,button4,button5,button6,button7,button8,button9,button10,button11,button12,button13,button14,button15, buttonPolicz, buttonWyczysc;
-    EditText liczba1;
     Spinner spinnerZ, spinnerNa;
-    TextView textViewWynik;
+    TextView textViewWynik, textViewLiczba;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,12 +48,11 @@ public class MainActivity extends AppCompatActivity {
         buttonPolicz = findViewById(R.id.buttonPolicz);
         buttonWyczysc = findViewById(R.id.buttonWyczysc);
 
-        liczba1 = findViewById(R.id.editTextNumber);
-
         spinnerZ = findViewById(R.id.spinnerZ);
         spinnerNa = findViewById(R.id.spinnerNa);
 
         textViewWynik = findViewById(R.id.textViewWynik);
+        textViewLiczba = findViewById(R.id.textViewLiczba);
 
         ArrayList<Button> listaButtow = new ArrayList<>();
         listaButtow.add(button0);
@@ -94,5 +92,18 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
         );
+
+        for (Button button:listaButtow) {
+            button.setOnClickListener(
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            String liczba = button.getText().toString();
+                            String juzWpisane = textViewLiczba.getText().toString();
+                            textViewLiczba.setText(juzWpisane+liczba+"");
+                        }
+                    }
+            );
+        }
     }
 }
