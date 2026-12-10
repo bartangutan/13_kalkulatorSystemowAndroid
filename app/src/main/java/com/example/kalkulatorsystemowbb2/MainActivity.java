@@ -100,6 +100,13 @@ public class MainActivity extends AppCompatActivity {
                         public void onClick(View view) {
                             String liczba = button.getText().toString();
                             String juzWpisane = textViewLiczba.getText().toString();
+                            if(juzWpisane.charAt(0)=='0'){
+                                String juzWpisane2 = juzWpisane;
+                                juzWpisane = "";
+                                for (int i=1; i<juzWpisane.length(); i++){
+                                    juzWpisane += juzWpisane2.charAt(i);
+                                }
+                            }
                             textViewLiczba.setText(juzWpisane+liczba+"");
                         }
                     }
