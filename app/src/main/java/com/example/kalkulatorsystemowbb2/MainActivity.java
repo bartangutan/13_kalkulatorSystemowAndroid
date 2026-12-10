@@ -83,6 +83,9 @@ public class MainActivity extends AppCompatActivity {
                         for(int j=0; j<=i+1; j++){
                             listaButtow.get(j).setEnabled(true);
                         }
+                        for(int j = i+2; j<16; j++){
+                            listaButtow.get(j).setEnabled(false);
+                        }
                     }
 
                     @Override
