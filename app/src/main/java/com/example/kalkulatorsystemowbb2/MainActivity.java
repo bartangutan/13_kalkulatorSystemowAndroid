@@ -6,6 +6,7 @@ import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,10 +14,14 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MainActivity extends AppCompatActivity {
     Button button0, button1,button2,button3,button4,button5,button6,button7,button8,button9,button10,button11,button12,button13,button14,button15, buttonPolicz, buttonWyczysc;
     EditText liczba1;
     Spinner spinnerZ, spinnerNa;
+    TextView textViewWynik;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,11 +54,35 @@ public class MainActivity extends AppCompatActivity {
         spinnerZ = findViewById(R.id.spinnerZ);
         spinnerNa = findViewById(R.id.spinnerNa);
 
+        textViewWynik = findViewById(R.id.textViewWynik);
+
+        ArrayList<Button> listaButtow = new ArrayList<>();
+        listaButtow.add(button0);
+        listaButtow.add(button1);
+        listaButtow.add(button2);
+        listaButtow.add(button3);
+        listaButtow.add(button4);
+        listaButtow.add(button5);
+        listaButtow.add(button6);
+        listaButtow.add(button7);
+        listaButtow.add(button8);
+        listaButtow.add(button9);
+        listaButtow.add(button10);
+        listaButtow.add(button11);
+        listaButtow.add(button12);
+        listaButtow.add(button13);
+        listaButtow.add(button14);
+        listaButtow.add(button15);
+
+
         spinnerZ.setOnItemSelectedListener(
                 new AdapterView.OnItemSelectedListener() {
                     @Override
                     public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-
+                        textViewWynik.setText("wybrano: "+i);
+                        for(int j=0; j<=i+1; j++){
+                            listaButtow.get(j).setEnabled(true);
+                        }
                     }
 
                     @Override
