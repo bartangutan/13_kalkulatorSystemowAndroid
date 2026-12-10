@@ -21,6 +21,8 @@ public class MainActivity extends AppCompatActivity {
     Button button0, button1,button2,button3,button4,button5,button6,button7,button8,button9,button10,button11,button12,button13,button14,button15, buttonPolicz, buttonWyczysc;
     Spinner spinnerZ, spinnerNa;
     TextView textViewWynik, textViewLiczba;
+    int wybranySystemNa = 2;
+    int wybranySystemZ = 2;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -78,12 +80,26 @@ public class MainActivity extends AppCompatActivity {
                     @Override
                     public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
                         textViewWynik.setText("wybrano: "+i);
+                        wybranySystemZ = i+2;
                         for(int j=0; j<=i+1; j++){
                             listaButtow.get(j).setEnabled(true);
                         }
                         for(int j = i+2; j<16; j++){
                             listaButtow.get(j).setEnabled(false);
                         }
+                    }
+
+                    @Override
+                    public void onNothingSelected(AdapterView<?> adapterView) {
+
+                    }
+                }
+        );
+        spinnerNa.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+                    @Override
+                    public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                        wybranySystemNa = i+2;
                     }
 
                     @Override
@@ -108,6 +124,24 @@ public class MainActivity extends AppCompatActivity {
                                 }
                             }
                             textViewLiczba.setText(juzWpisane+liczba+"");
+                        }
+                    }
+            );
+
+            buttonPolicz.setOnClickListener(
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            String liczba1 = textViewLiczba.getText().toString();
+                            if(wybranySystemNa==10){
+                                Kalkulator kalkulator = new Kalkulator();
+                                textViewWynik.setText(kalkulator.przeliczNaSystemDziesietny(liczba1, wybranySystemZ)+"");
+                            }else{
+                                Kalkulator kalkulator = new Kalkulator();
+                                int liczba2 = 0;
+                                liczba2 = kalkulator.przeliczNaSystemDziesietny(liczba1, wybranySystemZ);
+                                textViewWynik.setText(kalkulator.przeliczZSystemuDzisietnego(liczba2, wybranySystemNa)+"");
+                            }
                         }
                     }
             );
